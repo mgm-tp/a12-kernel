@@ -7,10 +7,10 @@ recipeList:
   # Remove IDocumentModelService#expand
   - com.mgmtp.a12.kernel.rewrite.AddCommentToMethodInvocation:
       methodPattern: 'com.mgmtp.a12.kernel.md.model.api.services.IDocumentModelService expand(com.mgmtp.a12.kernel.md.model.api.IDocumentModel, com.mgmtp.a12.kernel.md.model.api.services.IDocumentModelReferenceResolver)'
-      comment: 'This functionality is no longer available, use the WorkspaceConverter instead.'
+      comment: 'This functionality is no longer available, use A12 Workspace Conversion instead.'
   - com.mgmtp.a12.kernel.rewrite.AddCommentToMethodInvocation:
       methodPattern: 'com.mgmtp.a12.kernel.md.model.a12internal.services.DocumentModelService expand(com.mgmtp.a12.kernel.md.model.a12internal.DocumentModel, com.mgmtp.a12.kernel.md.model.a12internal.services.DocumentModelReferenceResolver)'
-      comment: 'This functionality is no longer available, use the WorkspaceConverter instead.'
+      comment: 'This functionality is no longer available, use A12 Workspace Conversion instead.'
   - com.mgmtp.a12.kernel.rewrite.AddCommentToMethodInvocation:
       methodPattern: 'com.mgmtp.a12.kernel.md.model.a12internal.services.DocumentModelService expand(com.mgmtp.a12.kernel.md.model.a12internal.DocumentModel, com.mgmtp.a12.kernel.md.model.a12internal.services.DocumentModelReferenceResolver, com.mgmtp.a12.kernel.core.tool.a12internal.api.error.IProblemReporter)'
-      comment: 'This functionality is no longer available, use the WorkspaceConverter instead.'
+      comment: 'This functionality is no longer available, use A12 Workspace Conversion instead.'

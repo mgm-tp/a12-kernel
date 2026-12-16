@@ -1,3 +1,5 @@
+import org.gradle.util.GradleVersion
+
 plugins {
     alias libs.plugins.kernelJavaConventions
     alias libs.plugins.lombok
@@ -35,6 +37,33 @@ configurations.configureEach {
     // kernel-core-runtime-api) substituted even when --include-build is enabled for the 
     // overall kernel build.
     resolutionStrategy.useGlobalDependencySubstitutionRules = false
+}
+
+// Temporary fix: enforce a minimum version of the jackson that OpenRewrite brings in transitively because of the
+// vulnerabilities GHSA-cxp5-3px4-pw24, GHSA-7hhh-6rmp-j9qf, GHSA-wv8q-qhhj-9h54, GHSA-p6pp-m3f8-5c89, GHSA-q4xh-88c3-wmh7,
+// GHSA-gx83-3vf8-gh7j, GHSA-wjgm-6hv5-3cvf (A12K-4707). Only a minimum: versions at or above it stay untouched.
+// (OpenRewrite releases with a fixed jackson are not published to Maven Central, so we cannot simply upgrade it.)
+// TODO A12K-4707: remove this block as soon as it has become a no-op, i.e. when the lockfiles stay unchanged after
+//  removing it (run build-kernel/update-lockfiles.sh).
+// Excluded on purpose: the recipe test classpaths 'rewrite_*', which deliberately resolve old OpenRewrite / kernel
+// releases and are not shipped. 'jackson-annotations' has a different versioning scheme and is not affected.
+final String jacksonMinVersion = '2.22.4'
+final Set<String> jacksonMinVersionModules = ['jackson-core', 'jackson-databind', 'jackson-bom']
+configurations.configureEach {
+    if (it.name.startsWith('rewrite_')) {
+        return
+    }
+    resolutionStrategy.eachDependency { details ->
+        final String requested = details.requested.version
+        if (!details.requested.group.startsWith('com.fasterxml.jackson')
+                || !jacksonMinVersionModules.contains(details.requested.name) || !requested) {
+            return
+        }
+        if (GradleVersion.version(requested) < GradleVersion.version(jacksonMinVersion)) {
+            details.useVersion(jacksonMinVersion)
+            details.because("minimum jackson version enforced because of security vulnerabilities (A12K-4707)")
+        }
+    }
 }
 
 HashMap<String, List<String>> configs = [

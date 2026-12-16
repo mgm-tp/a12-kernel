@@ -11,7 +11,7 @@ recipeList:
   # Deprecate methods in DocumentModelJoiningService
   - com.mgmtp.a12.kernel.rewrite.AddCommentToMethodInvocation:
       methodPattern: 'com.mgmtp.a12.kernel.md.model.a12internal.services.join.DocumentModelJoiningService join(com.mgmtp.a12.kernel.md.model.a12internal.DocumentModel, java.util.List, boolean, java.util.Locale, com.mgmtp.a12.kernel.core.tool.a12internal.api.error.IProblemReporter)'
-      comment: 'Use the `MM_CombinationModel` and `CombinationModelService#expand` instead. hi'
+      comment: 'Use the `MM_CombinationModel` and `CombinationModelService#expand` instead.'
   - com.mgmtp.a12.kernel.rewrite.AddCommentToMethodInvocation:
       methodPattern: 'com.mgmtp.a12.kernel.md.model.a12internal.services.join.DocumentModelJoiningService join(com.mgmtp.a12.kernel.md.model.a12internal.DocumentModel, com.mgmtp.a12.kernel.md.model.a12internal.DocumentModel, java.util.Locale, com.mgmtp.a12.kernel.core.tool.a12internal.api.error.IProblemReporter, com.mgmtp.a12.kernel.core.tool.a12internal.api.error.IProblemReporter, com.mgmtp.a12.kernel.md.model.a12internal.services.join.addition.IAdditionOrigins)'
       comment: 'Use the `MM_CombinationModel` and `CombinationModelService#expand` instead.'

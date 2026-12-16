@@ -1,6 +1,6 @@
 {
   "name": "root",
-  "version": "31.3.1",
+  "version": "31.3.2",
   "private": true,
   "scripts": {
     "clean": "npm run clean:build_files ; npm run clean:node_modules",

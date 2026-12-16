@@ -1,6 +1,6 @@
 {
   "name": "@com.mgmtp.a12.kernel/kernel-core-customfieldtype-impl",
-  "version": "31.3.1",
+  "version": "31.3.2",
   "description": "kernel core custom field types",
   "scripts": {
     "lint": "npm run internal:eslint",
@@ -28,13 +28,13 @@
   "author": "mgm technology partners",
   "license": "(EUPL-1.2 OR LicenseRef-commercial)",
   "dependencies": {
-    "@com.mgmtp.a12.kernel/kernel-core-runtime-api-ts": "31.3.1"
+    "@com.mgmtp.a12.kernel/kernel-core-runtime-api-ts": "31.3.2"
   },
   "devDependencies": {
     "@com.mgmtp.a12.devtools/prettier-config": "^1.1.1",
     "@com.mgmtp.a12.devtools/tsconfig": "^2.0.0",
-    "@com.mgmtp.a12.kernel/kernel-eslint-config": "31.3.1",
-    "@com.mgmtp.a12.utils/utils-localization": "^8.1.0",
+    "@com.mgmtp.a12.kernel/kernel-eslint-config": "31.3.2",
+    "@com.mgmtp.a12.utils/utils-localization": "^8.1.1",
     "@cyclonedx/cyclonedx-npm": "^6.0.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "^24.13.3",

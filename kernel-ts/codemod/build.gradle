@@ -39,8 +39,24 @@ tasks.named('npm_cyclonedx') {
     enabled = false
 }
 
-tasks.named('npm_pack') {
-    dependsOn tasks.named('custom_npm_install')
+def customNpmInstall = tasks.named('custom_npm_install')
+
+// `npm publish` packs again from this directory, so it needs the local install as well,
+// otherwise the bundledDependencies are missing in the published tarball
+['npm_pack', 'npm_publish'].each { taskName ->
+    tasks.named(taskName) {
+        dependsOn customNpmInstall
+    }
+}
+
+// custom_npm_install writes into this package's node_modules, which `:kernel-ts:npm_install` also declares
+// as an output (workspace package), so the tasks using those outputs as inputs must be ordered after it
+evaluationDependsOn(':kernel-ts') // ':kernel-codemod' is evaluated first otherwise, so the tasks would not exist yet
+
+['npm_doc', 'getJsDependencies'].each { taskName ->
+    project(':kernel-ts').tasks.named(taskName) {
+        mustRunAfter customNpmInstall
+    }
 }
 
 description = "codemod for the kernel modules"

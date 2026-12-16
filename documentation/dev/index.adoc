@@ -476,7 +476,7 @@ a|
 
 a|
 * Add public signature to an interface being annotated with *OnlyForUsage*. All targets being marked with this annotation must not be implemented by the user of Kernel. Kernel provides the implementation, therefore adding public signature to those interfaces is non-breaking.
-* Remove or change public behavior/semantics to an interface being annotated *Experimental*. For all targets marked with this annotation, changes can be made during the subsequent stabilization without being breaking.
+* Remove or change public behavior/semantics of a type (interface, class or enum) or member being annotated *Experimental*. For all targets marked with this annotation, including the members of an annotated type, changes can be made during the subsequent stabilization without being breaking.
 2+|Internal/A12Internal
 |Breaking
 |Non-breaking
@@ -654,7 +654,8 @@ CAUTION: Please have a look at link:/docs/overall/migration_guide/index.html[Mig
 ===== Java
 
 * [A12K-4296] - `BatchDocumentModelExpander` and its corresponding CLI have been removed without a direct replacement. Use A12 Workspace Conversion to expand Document Models instead. Remove any usage of `BatchDocumentModelExpander` and adapt build steps that invoked the old CLI.
-* [A12K-4021] - The method `IDocumentModelService#expand` has been removed. Use A12 Workspace Conversion instead to expand a Document Model together with its includes.
+* [A12K-4021] - The method `IDocumentModelService#expand` has been removed. Use A12 Workspace Conversion instead to expand a Document Model together with its includes. The automatic migration script adds a comment at each call.
+* [A12K-4103] - The method `IFieldTypeDefinition#getAllModelReferencePaths` has been removed. Expanded Document Models no longer contain information about the expansion itself: groups that were includes before the expansion have no `includeConfig` anymore, type definitions have no `allModelReferencePaths`, `content.modelInfo` has no `joinedModelsInfo`, and the model header has no model references with the purpose `include` or `typeDefinition`. There is no public replacement for this information. To expand Document Models, use A12 Workspace Conversion; the expanded models it produces do not contain this information either.
 * [A12K-4211] - `IDocumentModelService#extractImportedTypeDefinitions` has been removed. To obtain the type definitions including those from imported models, first expand the model via A12 Workspace Conversion and then read them from `IDocumentModel.getContent().getTypeDefinitions()`.
 * [A12K-4108] - The method `IDocumentModelService#collapse` has been removed without replacement, as it is no longer useful. Remove any usage of it.
 * [A12K-3592] - `TypedAccessorGenerator` now always generates enum class names starting with a capital letter, consistent with Java class naming conventions (for example, a field named `myEnum` now generates the class `MyEnum` instead of `myEnum`). If you reference generated enum classes whose field names start with a lowercase letter, or have committed such generated code, regenerate the code and update the references to the capitalized class names.
@@ -675,8 +676,8 @@ These typings are normally only used internally by Kernel. If your code referenc
 ** `MappingConfig` -> use `DocumentProcessingConfig`.
 ** the `IDocumentRtService#validateFull`, `#validatePart`, and `#compute` overloads taking a `locale` -> use the overloads taking a `DocumentProcessingConfig`.
 * [A12K-4079] - The deprecated overloaded methods of `ICustomFieldValidator` that accepted `configData` as a `Map<String, Object>` have been removed (the `Map<String, Object>` configuration parameter was deprecated in 2025.06-ext4 under A12K-3464). Implement the overloads that do not take a `Map<String, Object>` parameter instead.
-* [A12K-4102] - The interface `com.mgmtp.a12.kernel.md.model.api.IIncludeDetails` has been renamed to `com.mgmtp.a12.kernel.md.model.api.IIncludeConfig` (together with its related properties, classes, and methods); update any references accordingly. The JSON serialization of Document Models also changed: for groups, `modelAlias` was removed and the model `reference` is now stored under a new `includeConfig` node, under which `excludeRules`, `excludeComputations`, and `includeLevel` were also moved; for model references in the model header, `modelAlias` is now ignored by Kernel. Existing Document Models are migrated automatically (DM version 28.6.0 -> 29.0.0).
-* [A12K-3981] - The field type `IUnspecifiedType` (the `Unspecified` field type) has been removed. Existing Document Models are migrated automatically (DM version 29.1.0 -> 29.2.0): fields of type `Unspecified` are converted to `String` and annotated with `_take_reference_configuration`. Replace any usage of `IUnspecifiedType` in Java code accordingly.
+* [A12K-4102] - The interface `com.mgmtp.a12.kernel.md.model.api.IIncludeDetails` has been renamed to `com.mgmtp.a12.kernel.md.model.api.IIncludeConfig` (together with its related properties, classes, and methods); update any references accordingly. The JSON serialization of Document Models also changed: for groups, `modelAlias` was removed and the model `reference` is now stored under a new `includeConfig` node, under which `excludeRules`, `excludeComputations`, and `includeLevel` were also moved; for model references in the model header, `modelAlias` is now ignored by Kernel. The <<model_migration_tool,Model Migration Tool>> and the Simple Model Editor migrate existing Document Models automatically (DM version 28.6.0 -> 29.0.0). Migrate your Document Models before the A12 Workspace Conversion, which does not migrate them.
+* [A12K-3981] - The field type `IUnspecifiedType` (the `Unspecified` field type) has been removed. The <<model_migration_tool,Model Migration Tool>> and the Simple Model Editor migrate existing Document Models automatically (DM version 29.1.0 -> 29.2.0): fields of type `Unspecified` are converted to `String` and annotated with `_take_reference_configuration`. Migrate your Document Models before the A12 Workspace Conversion, which does not migrate them. Replace any usage of `IUnspecifiedType` in Java code accordingly.
 * [A12K-4180] - `DocumentSerializationConfig#failIfUnreadableXML` has been removed (deprecated in 2025.06-ext2 under A12K-3425). There is no replacement: the resulting XML document is always valid and readable now, so the option is no longer needed. Remove any usage of it.
 * [A12K-4177] - The deprecated methods `DocumentModelVisitor#enter` and `DocumentModelVisitor#leave` have been removed. Use `enterElement` and `leaveElement` instead.
 * [A12K-3856] - The method `IDocumentModelMigrator.getOldestSupportedSourceVersion` has been renamed to `IDocumentModelMigrator.getFirstSupportedSourceVersion`. Update any references to and overrides of this method to the new name; its behaviour is unchanged.
@@ -695,12 +696,11 @@ These typings are normally only used internally by Kernel. If your code referenc
 * [A12K-4106] - The class `DocumentRtCustomExtensionService` has been removed (deprecated in 2025.06-ext4 under A12K-3464). Provide your implementations via `GeneratedCodeRtConfig.customFieldTypeFactory` and `GeneratedCodeRtConfig.customConditionFactory` instead.
 * [A12K-3898] - The `create` method taking an `IFadat` parameter has been removed from `BundessteuernummerVerifier`. Use the parameterless `create()` instead, as `IFadat` is not required.
 
-
 ==== Removal of variant support
 
 * [A12K-3986] - Variant support has been removed from Kernel. This includes variant filters on fields, rules, and computations, variant-specific error messages on rules, and the variant parameter in service configurations and code generation.
 +
-Existing Document Models are migrated automatically from DM version 29.0.0 to 29.1.0 (variant filters and variant error messages are stripped).
+The <<model_migration_tool,Model Migration Tool>> and the Simple Model Editor migrate existing Document Models automatically from DM version 29.0.0 to 29.1.0 (variant filters and variant error messages are stripped). Migrate your Document Models before the A12 Workspace Conversion, which does not migrate them.
 +
 If your code implements `IDocumentServiceConfig` (or its subtypes `IDocumentDynamicServiceConfig` / `IDocumentStaticServiceConfig`), remove the `getVariant()` method override.
 +

@@ -70,7 +70,6 @@ import com.mgmtp.a12.kernel.md.model.internal.expansioninfo.ExpansionInfoUtils;
 import com.mgmtp.a12.kernel.md.serializer.model.internal.service.DocumentModelSerializerImpl;
 import com.mgmtp.a12.kernel.mmtypings.mm_combinationmodel_1.views.MM_CombinationModel_1;
 import com.mgmtp.a12.model.notification.RankedNotification;
-import com.mgmtp.a12.model.utils.Experimental;
 
 import lombok.NonNull;
 
@@ -78,7 +77,6 @@ import lombok.NonNull;
  * Batch generator for document model expansion. The model references related to the referenced (transitive) includes and/or imports
  * are removed from the expanded document model.
  */
-@Experimental
 public class BatchDocumentModelExpander {
 	public static final int EXIT_ERROR = -1;
 	public static final int EXIT_OK = 0;

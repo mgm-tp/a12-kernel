@@ -1,6 +1,6 @@
 {
   "name": "@com.mgmtp.a12.kernel/kernel-core-parser-web",
-  "version": "31.3.1",
+  "version": "31.3.2",
   "description": "kernel core parser version in typescript",
   "scripts": {
     "lint": "npm run internal:eslint",
@@ -38,10 +38,10 @@
     "@babel/cli": "^7.29.7",
     "@babel/core": "^7.29.7",
     "@babel/plugin-transform-modules-commonjs": "^7.29.7",
-    "@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-core": "^7.1.0",
+    "@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-core": "^7.1.1",
     "@com.mgmtp.a12.devtools/prettier-config": "^1.1.1",
     "@com.mgmtp.a12.devtools/tsconfig": "^2.0.0",
-    "@com.mgmtp.a12.kernel/kernel-eslint-config": "31.3.1",
+    "@com.mgmtp.a12.kernel/kernel-eslint-config": "31.3.2",
     "@cyclonedx/cyclonedx-npm": "^6.0.0",
     "@types/json5": "^0.0.30",
     "@types/mocha": "^10.0.10",

@@ -27,6 +27,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 const CWD = process.cwd();
 
+// npm silently packs nothing for a bundled dependency that is not in the package's own node_modules
+// (e.g. because a workspace install hoisted it), so fail instead of publishing a broken package
+const bundleOnPack = JSON.parse(fs.readFileSync(path.resolve(CWD, 'package.json'), 'utf8')).bundleOnPack ?? [];
+const missingBundledDeps = bundleOnPack.filter(dep => !fs.existsSync(path.resolve(CWD, 'node_modules', dep, 'package.json')));
+if (missingBundledDeps.length > 0) {
+  console.error(`bundled dependencies missing in ${path.resolve(CWD, 'node_modules')}: ${missingBundledDeps.join(', ')}`);
+  console.error('run "npm install --no-workspaces" in the package directory before packing');
+  process.exit(1);
+}
+
 //copy license files from root
 const KERNEL_ROOT_DIR = path.resolve( __dirname, '../');
 ['LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES']
